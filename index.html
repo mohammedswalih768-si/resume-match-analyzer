@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume Match Analyzer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="matcher.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap row">
+  <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+    <rect width="36" height="36" rx="11" fill="#6341df"/>
+    <path d="M10 11h16M10 18h9M10 25h5M20 24l3 3 6-8" fill="none" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>Resume Match Analyzer</div>
+  <span class="local">On-device only</span>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <h1>How well does your resume <em>match?</em></h1>
+    <p>Compare your experience with a job description and spot missing keywords.</p>
+  </div>
+  <form id="editor">
+    <div class="grid">
+      <section>
+        <div class="row"><label for="resume"><b>01</b>Your resume</label>
+          <button type="button" id="import">↑ Import .txt</button>
+          <input type="file" id="file" accept=".txt,text/plain" hidden>
+        </div>
+        <textarea required id="resume" maxlength="80000" placeholder="Paste your resume here, including your skills, projects and experience…"></textarea>
+        <small id="rc"></small>
+      </section>
+      <section>
+        <div class="row"><label for="job"><b>02</b>Job description</label></div>
+        <textarea required id="job" maxlength="80000" placeholder="Paste the job requirements, responsibilities and preferred qualifications…"></textarea>
+        <small id="jc"></small>
+      </section>
+    </div>
+    <div class="row controls">
+      <div><button type="button" id="sample">Try an example</button><button type="reset">Clear all</button></div>
+      <button class="primary">Analyze match &nbsp; →</button>
+    </div>
+  </form>
+  <p id="message" role="alert"></p>
+  <section id="results" hidden tabindex="-1">
+    <div class="summary">
+      <div id="ring"><strong id="score"></strong></div>
+      <div><h2>Keyword coverage</h2><div id="status" aria-live="polite"></div></div>
+      <button id="save">↓ Save report</button>
+    </div>
+    <p>Select a keyword to exclude it from the score. Select an excluded term to restore it.</p>
+    <div class="grid">
+      <div><h3>Found in resume</h3><div id="found"></div></div>
+      <div><h3>Missing from resume</h3><div id="missing"></div></div>
+    </div>
+    <details open><summary>Excluded terms</summary><div id="excluded"></div></details>
+    <form id="extra">
+      <input id="term" aria-label="Keyword or phrase from job description" placeholder="Add a phrase from the job description" required maxlength="80">
+      <button>Add keyword</button>
+    </form>
+    <div id="feedback" role="alert"></div>
+    <p id="tip"></p>
+  </section>
+  <footer>Text stays in this tab. Keyword coverage is a writing aid, not a hiring prediction.</footer>
+</main>
+</body>
+</html>
